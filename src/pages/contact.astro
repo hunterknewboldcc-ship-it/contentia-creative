@@ -1,0 +1,73 @@
+---
+export const prerender = true;
+
+import BaseLayout from "@layouts/BaseLayout.astro";
+import FreeAudit from "@islands/FreeAudit";
+
+const jotformEmbedUrl = import.meta.env.PUBLIC_JOTFORM_EMBED_URL ?? "https://form.jotform.com/REPLACE_WITH_YOUR_FORM_ID";
+---
+
+<BaseLayout
+  title="Contact | Contentia Creative"
+  description="Start a Free Audit, book a call, or send a project inquiry to Contentia Creative."
+  canonical="https://contentiacreative.com/contact/"
+  ogTitle="Contact | Contentia Creative"
+  ogDescription="Start a Free Audit, book a call, or send a project inquiry to Contentia Creative."
+>
+  <main class="mx-auto max-w-6xl px-6 py-16 md:py-20">
+    <section class="max-w-3xl">
+      <p class="text-sm font-light uppercase tracking-[0.24em] text-grey">Contact</p>
+      <h1 class="mt-4 text-5xl font-bold tracking-tight text-ink md:text-7xl">
+        Start with the path that fits your project.
+      </h1>
+      <p class="mt-6 text-lg font-light leading-8 text-grey">
+        Choose a Free Audit, book a call, or send a project inquiry. I keep the process direct and light on friction.
+      </p>
+    </section>
+
+    <section id="free-audit" class="mt-14 grid gap-10 lg:grid-cols-[1.05fr_0.95fr]">
+      <div class="rounded-[2rem] border border-ink/10 bg-paper p-8">
+        <FreeAudit client:visible />
+      </div>
+
+      <div class="grid gap-5">
+        <section id="book-a-call" class="rounded-[2rem] border border-ink/10 bg-paper p-8">
+          <p class="text-sm font-bold uppercase tracking-[0.24em] text-grey">Book a Call</p>
+          <h2 class="mt-3 text-3xl font-bold tracking-tight text-ink">Use the calendar if you already know the work is a fit.</h2>
+          <p class="mt-4 text-sm font-light leading-7 text-grey">
+            Pick a time that works for you and we’ll talk through the site, the offer, and the fastest path to a cleaner build.
+          </p>
+          <a
+            href="https://calendar.app.google/XrTGddRk3ctazjug9"
+            target="_blank"
+            rel="noreferrer"
+            class="mt-6 inline-flex items-center justify-center rounded-full border border-ink/10 px-6 py-3 text-sm font-bold text-ink transition-colors hover:border-accent/30 hover:text-accent"
+          >
+            Open booking link
+          </a>
+        </section>
+
+        <section class="rounded-[2rem] border border-ink/10 bg-ink px-8 py-8 text-paper">
+          <p class="text-sm font-bold uppercase tracking-[0.24em] text-paper/70">Project Inquiry</p>
+          <h2 class="mt-3 text-3xl font-bold tracking-tight md:text-4xl">Send a fuller brief below the fold.</h2>
+          <p class="mt-4 text-sm font-light leading-7 text-paper/80">
+            The Jotform embed loads lazily so it does not get in the way of the page score.
+          </p>
+        </section>
+      </div>
+    </section>
+
+    <section id="project-inquiry" class="mt-10 rounded-[2rem] border border-ink/10 bg-paper p-4 md:p-6">
+      <div class="aspect-[4/5] w-full overflow-hidden rounded-[1.5rem] border border-ink/10 bg-white">
+        <iframe
+          title="Project inquiry form"
+          src={jotformEmbedUrl}
+          loading="lazy"
+          class="h-full w-full"
+          width="100%"
+          height="100%"
+        ></iframe>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

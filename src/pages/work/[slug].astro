@@ -1,0 +1,63 @@
+---
+export const prerender = true;
+
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+
+export async function getStaticPaths() {
+  const caseStudies = await getCollection("case-studies");
+
+  return caseStudies.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+
+const liveLinks = {
+  "restaurant-launch": "https://saltlakecasedotcom.hunterknewbold.workers.dev/",
+  "startup-positioning": "https://techgnosis.pages.dev/",
+  "professional-services-site": "https://celestelurelle.com/",
+} as const;
+
+const liveLink = liveLinks[entry.slug as keyof typeof liveLinks];
+---
+
+<BaseLayout
+  title={`${entry.data.title} | Contentia Creative`}
+  description={entry.data.challenge}
+  canonical={`https://contentiacreative.com/work/${entry.slug}/`}
+  ogTitle={`${entry.data.title} | Contentia Creative`}
+  ogDescription={entry.data.challenge}
+>
+  <main class="mx-auto max-w-4xl px-6 py-16 md:py-20">
+    <section>
+      <p class="text-sm font-light uppercase tracking-[0.24em] text-grey">{entry.data.clientType}</p>
+      <h1 class="mt-4 text-5xl font-bold tracking-tight text-ink md:text-7xl">{entry.data.title}</h1>
+      <p class="mt-6 max-w-3xl text-lg font-light leading-8 text-grey">{entry.data.challenge}</p>
+    </section>
+
+    <section class="mt-12 grid gap-8 lg:grid-cols-[1.05fr_0.95fr]">
+      <div class="overflow-hidden rounded-[2rem] border border-ink/10 bg-paper">
+        <img src={entry.data.heroImage} alt={entry.data.title} class="h-full w-full object-cover" width="1200" height="900" />
+      </div>
+
+      <div class="space-y-6 rounded-[2rem] border border-ink/10 bg-paper p-8">
+        <div>
+          <p class="text-sm font-bold uppercase tracking-[0.24em] text-grey">Solution</p>
+          <p class="mt-3 text-base font-light leading-7 text-ink/80">{entry.data.solution}</p>
+        </div>
+        <div>
+          <p class="text-sm font-bold uppercase tracking-[0.24em] text-grey">Result</p>
+          <p class="mt-3 text-base font-light leading-7 text-ink/80">{entry.data.result}</p>
+        </div>
+        {liveLink ? (
+          <a href={liveLink} class="inline-flex items-center justify-center rounded-full bg-ink px-6 py-3 text-sm font-bold text-paper transition-transform duration-200 hover:-translate-y-0.5">
+            Live project reference
+          </a>
+        ) : null}
+      </div>
+    </section>
+  </main>
+</BaseLayout>

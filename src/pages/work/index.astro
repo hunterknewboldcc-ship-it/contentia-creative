@@ -1,0 +1,90 @@
+---
+export const prerender = true;
+
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+
+const caseStudies = (await getCollection("case-studies")).sort((left, right) => left.data.title.localeCompare(right.data.title));
+
+const references = [
+  {
+    label: "Hunter Knewbold Portfolio",
+    href: "https://hunterknewboldcc.com/portfolio/",
+    note: "Live portfolio structure and public proof system.",
+  },
+  {
+    label: "Celeste Lurelle",
+    href: "https://celestelurelle.com/",
+    note: "A site I worked on and can reference in the work archive.",
+  },
+];
+
+const liveLinks = {
+  "restaurant-launch": "https://saltlakecasedotcom.hunterknewbold.workers.dev/",
+  "startup-positioning": "https://techgnosis.pages.dev/",
+};
+---
+
+<BaseLayout
+  title="Work | Contentia Creative"
+  description="Selected case studies and live work references from Contentia Creative."
+  canonical="https://contentiacreative.com/work/"
+  ogTitle="Work | Contentia Creative"
+  ogDescription="Selected case studies and live work references from Contentia Creative."
+>
+  <main class="mx-auto max-w-6xl px-6 py-16 md:py-20">
+    <section class="max-w-3xl">
+      <p class="text-sm font-light uppercase tracking-[0.24em] text-grey">Work</p>
+      <h1 class="mt-4 text-5xl font-bold tracking-tight text-ink md:text-7xl">
+        Selected work, structured as proof.
+      </h1>
+      <p class="mt-6 text-lg font-light leading-8 text-grey">
+        These case studies are built from the same logic as the public portfolio: clear context, sharper decisions, and measurable outcomes.
+      </p>
+    </section>
+
+    <section class="mt-10 grid gap-3 md:grid-cols-2">
+      {references.map((reference) => (
+        <a href={reference.href} class="rounded-2xl border border-ink/10 bg-paper px-5 py-4 transition-colors hover:border-accent/30 hover:bg-ink/2">
+          <p class="text-xs font-bold uppercase tracking-[0.24em] text-grey">Reference</p>
+          <p class="mt-2 text-sm font-bold text-ink">{reference.label}</p>
+          <p class="mt-1 text-sm font-light leading-6 text-grey">{reference.note}</p>
+        </a>
+      ))}
+    </section>
+
+    <section class="mt-14 grid gap-5 md:grid-cols-2 xl:grid-cols-2">
+      {caseStudies.map((caseStudy) => {
+        const link = liveLinks[caseStudy.slug as keyof typeof liveLinks];
+
+        return (
+          <article class="group overflow-hidden rounded-[2rem] border border-ink/10 bg-paper transition-transform duration-200 hover:-translate-y-1 hover:border-accent/30 hover:shadow-[0_18px_40px_rgba(10,10,10,0.06)]">
+            <a href={`/work/${caseStudy.slug}`} class="block">
+              <div class="aspect-[4/3] overflow-hidden bg-ink/2">
+                <img src={caseStudy.data.heroImage} alt={caseStudy.data.title} class="h-full w-full object-cover" loading="lazy" width="1200" height="900" />
+              </div>
+              <div class="p-6">
+                <p class="text-xs font-bold uppercase tracking-[0.24em] text-grey">{caseStudy.data.clientType}</p>
+                <h2 class="mt-3 text-2xl font-bold tracking-tight text-ink">{caseStudy.data.title}</h2>
+                <p class="mt-4 text-sm font-light leading-7 text-grey">{caseStudy.data.challenge}</p>
+                <div class="mt-6 grid gap-3 text-sm font-light leading-6 text-ink/80">
+                  <p><span class="font-bold text-ink">Solution:</span> {caseStudy.data.solution}</p>
+                  <p><span class="font-bold text-ink">Result:</span> {caseStudy.data.result}</p>
+                </div>
+                {link ? (
+                  <span class="mt-6 inline-flex text-sm font-bold text-accent transition-transform duration-200 group-hover:translate-x-1">
+                    Live project reference
+                  </span>
+                ) : (
+                  <span class="mt-6 inline-flex text-sm font-bold text-accent transition-transform duration-200 group-hover:translate-x-1">
+                    View case study
+                  </span>
+                )}
+              </div>
+            </a>
+          </article>
+        );
+      })}
+    </section>
+  </main>
+</BaseLayout>
