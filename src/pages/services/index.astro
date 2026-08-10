@@ -1,0 +1,76 @@
+---
+export const prerender = true;
+
+import BaseLayout from "@layouts/BaseLayout.astro";
+
+const services = [
+  {
+    title: "Web Design",
+    description: "Clean, fast marketing sites built to explain the offer and move visitors to action.",
+    tag: "Who it’s for: service brands that need a sharper homepage.",
+    href: "/services/web-design",
+  },
+  {
+    title: "Shopify / E-commerce",
+    description: "Conversion-focused storefronts that keep product pages clear, fast, and easy to buy from.",
+    tag: "Who it’s for: stores that need a cleaner path to checkout.",
+    href: "/services/shopify-ecommerce",
+  },
+  {
+    title: "Branding",
+    description: "A tighter visual system and message structure that makes the business easier to trust.",
+    tag: "Who it’s for: founders that need a more consistent presence.",
+    href: "/services/branding",
+  },
+  {
+    title: "SEO",
+    description: "Technical and content foundations that help the right pages get found and understood.",
+    tag: "Who it’s for: teams that want better visibility from the same site.",
+    href: "/services/seo",
+  },
+  {
+    title: "AI Automation",
+    description: "Simple workflows that reduce manual follow-up and speed up response time.",
+    tag: "Who it’s for: businesses that want to save time without adding complexity.",
+    href: "/services/ai-automation",
+  },
+];
+---
+
+<BaseLayout
+  title="Services | Contentia Creative"
+  description="Services offered by Contentia Creative: web design, Shopify / e-commerce, branding, SEO, and AI automation."
+  canonical="https://contentiacreative.com/services/"
+  ogTitle="Services | Contentia Creative"
+  ogDescription="Services offered by Contentia Creative: web design, Shopify / e-commerce, branding, SEO, and AI automation."
+>
+  <main class="mx-auto max-w-6xl px-6 py-16 md:py-20">
+    <section class="max-w-3xl">
+      <p class="text-sm font-light uppercase tracking-[0.24em] text-grey">Services</p>
+      <h1 class="mt-4 text-5xl font-bold tracking-tight text-ink md:text-7xl">
+        Five focused services. One clear path to a better site.
+      </h1>
+      <p class="mt-6 text-lg font-light leading-8 text-grey">
+        I keep the offer simple: choose the work that matches the gap you need to close, then move into the detail page for the next step.
+      </p>
+    </section>
+
+    <section class="mt-16 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+      {services.map((service) => (
+        <a
+          href={service.href}
+          class="group rounded-3xl border border-ink/10 bg-paper p-6 transition-transform duration-200 hover:-translate-y-1 hover:border-accent/30 hover:shadow-[0_18px_40px_rgba(10,10,10,0.06)]"
+        >
+          <h2 class="text-2xl font-bold tracking-tight text-ink">{service.title}</h2>
+          <p class="mt-4 text-sm font-light leading-7 text-grey">{service.description}</p>
+          <p class="mt-6 inline-flex rounded-full border border-ink/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-accent">
+            {service.tag}
+          </p>
+          <span class="mt-6 block text-sm font-bold text-accent transition-transform duration-200 group-hover:translate-x-1">
+            View detail page
+          </span>
+        </a>
+      ))}
+    </section>
+  </main>
+</BaseLayout>

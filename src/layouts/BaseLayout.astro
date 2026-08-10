@@ -1,0 +1,116 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  canonical?: string;
+}
+
+const {
+  title,
+  description = "Contentia Creative builds fast, focused websites for modern service brands.",
+  ogTitle,
+  ogDescription,
+  ogImage = "/og-image.jpg",
+  ogImageAlt = "Contentia Creative",
+  canonical,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {canonical ? <link rel="canonical" href={canonical} /> : null}
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={ogTitle ?? title} />
+    <meta property="og:description" content={ogDescription ?? description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={ogTitle ?? title} />
+    <meta name="twitter:description" content={ogDescription ?? description} />
+    <meta name="twitter:image" content={ogImage} />
+  </head>
+  <body class="min-h-screen bg-paper text-ink antialiased">
+    <header class="fixed inset-x-0 top-0 z-50 h-20 border-b border-ink/10 bg-paper/95 backdrop-blur">
+      <div class="mx-auto flex h-full max-w-6xl items-center justify-between gap-6 px-6">
+        <a href="/" class="shrink-0 text-sm font-bold uppercase tracking-[0.24em] text-ink">
+          Contentia Creative
+        </a>
+
+        <nav aria-label="Primary" class="flex items-center gap-5 text-sm font-light text-ink/80">
+          <a href="/" class="transition-colors hover:text-ink">Home</a>
+          <details class="group relative">
+            <summary class="list-none cursor-pointer transition-colors hover:text-ink [&::-webkit-details-marker]:hidden">
+              Services
+            </summary>
+            <div class="absolute left-1/2 top-full mt-4 w-56 -translate-x-1/2 rounded-2xl border border-ink/10 bg-paper p-2 shadow-[0_10px_30px_rgba(10,10,10,0.06)]">
+              <a href="/services/web-design" class="block rounded-xl px-4 py-3 transition-colors hover:bg-ink/5 hover:text-ink">
+                Web Design
+              </a>
+              <a href="/services/shopify-ecommerce" class="block rounded-xl px-4 py-3 transition-colors hover:bg-ink/5 hover:text-ink">
+                Shopify / E-commerce
+              </a>
+              <a href="/services/branding" class="block rounded-xl px-4 py-3 transition-colors hover:bg-ink/5 hover:text-ink">
+                Branding
+              </a>
+              <a href="/services/seo" class="block rounded-xl px-4 py-3 transition-colors hover:bg-ink/5 hover:text-ink">
+                SEO
+              </a>
+              <a href="/services/ai-automation" class="block rounded-xl px-4 py-3 transition-colors hover:bg-ink/5 hover:text-ink">
+                AI Automation
+              </a>
+            </div>
+          </details>
+          <a href="/work" class="transition-colors hover:text-ink">Work</a>
+          <a href="/about" class="transition-colors hover:text-ink">About</a>
+          <a href="/blog" class="transition-colors hover:text-ink">Blog</a>
+          <a href="/contact" class="transition-colors hover:text-ink">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="pt-20">
+      <slot />
+    </main>
+
+    <footer class="border-t border-ink/10 bg-paper">
+      <div class="mx-auto grid max-w-6xl gap-12 px-6 py-12 md:grid-cols-2">
+        <div>
+          <p class="text-sm font-bold uppercase tracking-[0.24em] text-ink">Contentia Creative</p>
+          <p class="mt-4 max-w-md text-sm font-light leading-7 text-ink/70">
+            Direct, fast websites with a clean conversion path for service brands, startups, and e-commerce.
+          </p>
+        </div>
+
+        <div class="grid gap-8 text-sm font-light text-ink/70 sm:grid-cols-2">
+          <div>
+            <p class="font-bold text-ink">Contact</p>
+            <ul class="mt-4 space-y-3">
+              <li><a href="mailto:hello@contentiacreative.com" class="transition-colors hover:text-ink">hello@contentiacreative.com</a></li>
+              <li><a href="tel:+18015550123" class="transition-colors hover:text-ink">+1 (801) 555-0123</a></li>
+              <li><a href="/contact" class="transition-colors hover:text-ink">Project inquiry</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="font-bold text-ink">Social</p>
+            <ul class="mt-4 space-y-3">
+              <li><a href="https://www.linkedin.com" class="transition-colors hover:text-ink">LinkedIn</a></li>
+              <li><a href="https://www.instagram.com" class="transition-colors hover:text-ink">Instagram</a></li>
+              <li><a href="https://www.behance.net" class="transition-colors hover:text-ink">Behance</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

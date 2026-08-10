@@ -1,0 +1,30 @@
+{
+  "name": "contentia-creative",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "islands"
+  ],
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "dev:islands": "npm --workspace islands run dev",
+    "build:islands": "npm --workspace islands run build"
+  },
+  "devDependencies": {
+    "@astrojs/cloudflare": "^12",
+    "@astrojs/react": "^4",
+    "@astrojs/tailwind": "^6",
+    "@types/node": "^22",
+    "astro": "^5",
+    "autoprefixer": "^10",
+    "postcss": "^8",
+    "react": "^19",
+    "react-dom": "^19",
+    "tailwindcss": "^3",
+    "typescript": "^5",
+    "wrangler": "^4.120.1"
+  }
+}

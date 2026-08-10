@@ -1,0 +1,11 @@
+name = "contentia-creative"
+compatibility_date = "2026-08-10"
+pages_build_output_dir = "dist"
+
+[build]
+command = "npm run build"
+
+[vars]
+PUBLIC_JOTFORM_EMBED_URL = "https://form.jotform.com/REPLACE_WITH_YOUR_FORM_ID"
+
+# Set OPENROUTER_API_KEY as a Cloudflare Pages secret or with `wrangler secret put OPENROUTER_API_KEY`.

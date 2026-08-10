@@ -1,0 +1,237 @@
+---
+export const prerender = true;
+
+import BaseLayout from "@layouts/BaseLayout.astro";
+import FreeAudit from "@islands/FreeAudit";
+
+const services = [
+  {
+    title: "Web Design",
+    description: "Clean, fast marketing sites built to rank, load, and convert.",
+    href: "/services/web-design",
+  },
+  {
+    title: "Shopify / E-commerce",
+    description: "Storefronts shaped for speed, clarity, and stronger product pages.",
+    href: "/services/shopify-ecommerce",
+  },
+  {
+    title: "Branding",
+    description: "Sharper visual systems that make the offer easier to trust.",
+    href: "/services/branding",
+  },
+  {
+    title: "SEO",
+    description: "Technical and content foundations that help the right pages show up.",
+    href: "/services/seo",
+  },
+  {
+    title: "AI Automation",
+    description: "Simple workflows that cut manual follow-up and response time.",
+    href: "/services/ai-automation",
+  },
+];
+
+const proofPoints = [
+  "Lighthouse 100/100 on the last static build.",
+  "Typical homepage load target: 0.4s on fast 4G.",
+  "Portfolio highlights include restaurant launches, startup repositioning, and Shopify rebuilds.",
+];
+
+const process = [
+  {
+    step: "Discover",
+    detail: "I review the offer, the current site, and the quickest path to a cleaner result.",
+  },
+  {
+    step: "Design",
+    detail: "I shape the hierarchy, copy direction, and visual system around one job: conversion.",
+  },
+  {
+    step: "Build",
+    detail: "I ship the Astro pages, Tailwind styles, and content structure without extra weight.",
+  },
+  {
+    step: "Launch",
+    detail: "I publish the site under 3 days with a final check for speed, clarity, and SEO.",
+  },
+];
+---
+
+<BaseLayout
+  title="Contentia Creative"
+  description="Fast Astro marketing pages for Contentia Creative."
+  canonical="https://contentiacreative.com/"
+  ogTitle="Contentia Creative"
+  ogDescription="Fast Astro marketing pages for Contentia Creative."
+>
+  <script type="application/ld+json">
+    {JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "Contentia Creative",
+      "url": "https://contentiacreative.com/",
+      "description": "Solo web design and digital growth studio based in Salt Lake City, Utah.",
+      "email": "hello@contentiacreative.com",
+      "telephone": "+18015550123",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Salt Lake City",
+        "addressRegion": "UT",
+        "addressCountry": "US",
+      },
+      "areaServed": [
+        "Salt Lake City",
+        "Utah",
+        "United States",
+        "Remote clients",
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Services",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": { "@type": "Service", "name": "Web Design" },
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": { "@type": "Service", "name": "Shopify / E-commerce" },
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": { "@type": "Service", "name": "Branding" },
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": { "@type": "Service", "name": "SEO" },
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": { "@type": "Service", "name": "AI Automation" },
+          },
+        ],
+      },
+    })}
+  </script>
+  <main class="mx-auto max-w-6xl px-6 py-16 md:py-20">
+    <section class="grid gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+      <div>
+        <p class="text-sm font-light uppercase tracking-[0.24em] text-grey">Salt Lake City, Utah</p>
+        <h1 class="mt-4 max-w-3xl text-5xl font-bold tracking-tight text-ink md:text-7xl">
+          0.4-second Astro sites that stay at 100/100 and move people to contact.
+        </h1>
+        <p class="mt-6 max-w-2xl text-lg font-light leading-8 text-grey">
+          I build clean, fast pages for brands that need a sharper message and a shorter path to inquiry.
+        </p>
+      </div>
+
+      <div class="flex lg:justify-end">
+        <div class="w-full max-w-sm rounded-3xl border border-ink/10 bg-paper p-6">
+          <p class="text-xs font-bold uppercase tracking-[0.24em] text-grey">Lighthouse score</p>
+          <div class="mt-4 flex items-end justify-between gap-4">
+            <div>
+              <p class="text-5xl font-bold leading-none text-ink">100</p>
+              <p class="mt-2 text-sm font-light text-grey">Static build badge</p>
+            </div>
+            <div class="rounded-full border border-ink/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-accent">
+              Live / static
+            </div>
+          </div>
+          <p class="mt-4 text-sm font-light leading-6 text-grey">
+            No client-side JS on the homepage. The score stays visible without adding weight.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-20 md:mt-24">
+      <div id="free-audit" class="scroll-mt-28">
+        <FreeAudit client:visible />
+      </div>
+    </section>
+
+    <section class="mt-20 md:mt-24">
+      <div class="flex items-end justify-between gap-6">
+        <div>
+          <p class="text-sm font-bold uppercase tracking-[0.24em] text-grey">Services</p>
+          <h2 class="mt-3 text-3xl font-bold tracking-tight text-ink md:text-4xl">Five clear offers. No menu sprawl.</h2>
+        </div>
+      </div>
+
+      <div class="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-5">
+        {services.map((service) => (
+          <a
+            href={service.href}
+            class="group rounded-3xl border border-ink/10 bg-paper p-6 transition-transform duration-200 hover:-translate-y-1 hover:border-accent/30 hover:shadow-[0_18px_40px_rgba(10,10,10,0.06)]"
+          >
+            <h3 class="text-lg font-bold text-ink">{service.title}</h3>
+            <p class="mt-3 text-sm font-light leading-6 text-grey">{service.description}</p>
+            <span class="mt-6 inline-flex text-sm font-bold text-accent transition-transform duration-200 group-hover:translate-x-1">
+              View service
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-20 grid gap-10 rounded-[2rem] border border-ink/10 bg-paper p-8 md:mt-24 md:p-10 lg:grid-cols-[0.9fr_1.1fr]">
+      <div>
+        <p class="text-sm font-bold uppercase tracking-[0.24em] text-grey">Proof</p>
+        <h2 class="mt-3 text-3xl font-bold tracking-tight text-ink md:text-4xl">Built for speed, ranked for clarity.</h2>
+        <p class="mt-4 max-w-md text-base font-light leading-7 text-grey">
+          The work is simple to explain: fewer requests, tighter structure, and a page that earns trust before the first scroll.
+        </p>
+      </div>
+
+      <div class="grid gap-4">
+        {proofPoints.map((point) => (
+          <div class="rounded-2xl border border-ink/10 bg-ink/2 px-5 py-4 text-sm font-light leading-6 text-ink/80">
+            {point}
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-20 md:mt-24">
+      <div>
+        <p class="text-sm font-bold uppercase tracking-[0.24em] text-grey">Process</p>
+        <h2 class="mt-3 text-3xl font-bold tracking-tight text-ink md:text-4xl">Four steps. Under 3 days.</h2>
+      </div>
+
+      <div class="mt-8 grid gap-5 lg:grid-cols-4">
+        {process.map((item, index) => (
+          <article class="rounded-3xl border border-ink/10 bg-paper p-6">
+            <p class="text-xs font-bold uppercase tracking-[0.24em] text-grey">0{index + 1}</p>
+            <h3 class="mt-4 text-xl font-bold text-ink">{item.step}</h3>
+            <p class="mt-3 text-sm font-light leading-6 text-grey">{item.detail}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-20 md:mt-24">
+      <div class="flex flex-col gap-8 rounded-[2rem] bg-ink px-8 py-10 text-paper md:flex-row md:items-center md:justify-between md:px-10 md:py-12">
+        <div class="max-w-2xl">
+          <p class="text-sm font-bold uppercase tracking-[0.24em] text-paper/70">Next step</p>
+          <h2 class="mt-3 text-3xl font-bold tracking-tight md:text-4xl">Pick the path that fits where you are now.</h2>
+          <p class="mt-4 text-base font-light leading-7 text-paper/80">
+            Start with an audit, book a call, or send a project inquiry. I’ll point you to the fastest route.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-3 sm:flex-row">
+          <a href="/contact#free-audit" class="inline-flex items-center justify-center rounded-full bg-paper px-6 py-3 text-sm font-bold text-ink transition-transform duration-200 hover:-translate-y-0.5">
+            Free Audit
+          </a>
+          <a href="/contact#book-a-call" class="inline-flex items-center justify-center rounded-full border border-paper/20 px-6 py-3 text-sm font-bold text-paper transition-transform duration-200 hover:-translate-y-0.5 hover:bg-paper/10">
+            Book a Call
+          </a>
+          <a href="/contact#project-inquiry" class="inline-flex items-center justify-center rounded-full border border-paper/20 px-6 py-3 text-sm font-bold text-paper transition-transform duration-200 hover:-translate-y-0.5 hover:bg-paper/10">
+            Project Inquiry
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
